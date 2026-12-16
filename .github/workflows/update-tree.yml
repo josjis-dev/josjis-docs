@@ -22,31 +22,54 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Tree File
+        shell: bash
         run: |
-          {
-            echo "josjis-docs/"
-            find . \
-              -mindepth 1 \
-              -not -path './.git*' \
-              -not -path './.github/workflows/update-tree.yml' \
-              -not -name 'tree.txt' \
-              | sort \
-              | awk '
-                {
-                  path = substr($0, 3)
-                  count = split(path, parts, "/")
-                  prefix = ""
+          python3 <<'PY'
+          from pathlib import Path
 
-                  for (i = 1; i < count; i++) {
-                    prefix = prefix "│   "
-                  }
+          root = Path(".")
+          excluded = {
+              ".git",
+              "tree.txt"
+          }
 
-                  if (i == count) {
-                    print prefix "├── " parts[count]
-                  }
-                }
-              '
-          } > tree.txt
+          def generate_tree(directory, prefix=""):
+              entries = sorted(
+                  [
+                      item for item in directory.iterdir()
+                      if item.name not in excluded
+                      and not (
+                          item.name == ".github"
+                          and item.is_dir()
+                      )
+                  ],
+                  key=lambda item: (not item.is_dir(), item.name.lower())
+              )
+
+              lines = []
+
+              for index, item in enumerate(entries):
+                  is_last = index == len(entries) - 1
+                  branch = "└── " if is_last else "├── "
+
+                  lines.append(prefix + branch + item.name)
+
+                  if item.is_dir():
+                      extension = "    " if is_last else "│   "
+                      lines.extend(
+                          generate_tree(item, prefix + extension)
+                      )
+
+              return lines
+
+          lines = ["josjis-docs/"]
+          lines.extend(generate_tree(root))
+
+          Path("tree.txt").write_text(
+              "\n".join(lines) + "\n",
+              encoding="utf-8"
+          )
+          PY
 
       - name: Commit Updated Tree
         run: |
