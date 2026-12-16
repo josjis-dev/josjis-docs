@@ -6,6 +6,7 @@
 │   ├── css
 │   │   └── docs.css
 │   └── js
+│       ├── components.js
 │       ├── docs.js
 │       ├── footer.js
 │       ├── header.js
@@ -14,4 +15,4 @@
 ├── index.html
 └── tree.txt
 
-4 directories, 11 files
+4 directories, 12 files
