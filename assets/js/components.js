@@ -20,11 +20,6 @@
  * - Header rendering is handled by header.js.
  * - Footer rendering is handled by footer.js.
  * - Documentation functionality is handled by docs.js.
- *
- * IMPORTANT:
- * - Keep header and footer implementation in separate files.
- * - Do not duplicate component rendering logic.
- * - Do not import the main website components.
  */
 
 // ============================================================
@@ -46,14 +41,7 @@ const COMPONENT_SELECTORS = Object.freeze({
 
 
 // ============================================================
-// 3. INITIALIZATION STATE
-// ============================================================
-
-let componentsInitialized = false;
-
-
-// ============================================================
-// 4. INITIALIZE HEADER
+// 3. INITIALIZE HEADER
 // ============================================================
 
 /**
@@ -71,15 +59,17 @@ function initializeHeader() {
         return false;
     }
 
-    initializeDocsHeader();
+    if (headerMount.dataset.initialized === "true") {
+        return true;
+    }
 
-    return true;
+    return initializeDocsHeader();
 
 }
 
 
 // ============================================================
-// 5. INITIALIZE FOOTER
+// 4. INITIALIZE FOOTER
 // ============================================================
 
 /**
@@ -97,36 +87,28 @@ function initializeFooter() {
         return false;
     }
 
-    initializeDocsFooter();
+    if (footerMount.dataset.initialized === "true") {
+        return true;
+    }
 
-    return true;
+    return initializeDocsFooter();
 
 }
 
 
 // ============================================================
-// 6. INITIALIZE ALL COMPONENTS
+// 5. INITIALIZE ALL COMPONENTS
 // ============================================================
 
 /**
  * Initialize all available documentation components.
  *
- * @param {boolean} force - Force initialization again.
  * @returns {Object} Component initialization results.
  */
-function initializeComponents(force = false) {
-
-    if (componentsInitialized && !force) {
-        return {
-            initialized: false,
-            reason: "Components have already been initialized."
-        };
-    }
+function initializeComponents() {
 
     const headerInitialized = initializeHeader();
     const footerInitialized = initializeFooter();
-
-    componentsInitialized = true;
 
     const result = {
         initialized: true,
@@ -145,7 +127,7 @@ function initializeComponents(force = false) {
 
 
 // ============================================================
-// 7. INITIALIZE DOCUMENTATION COMPONENTS
+// 6. INITIALIZE DOCUMENTATION COMPONENTS
 // ============================================================
 
 /**
@@ -157,7 +139,7 @@ function initializeDocumentationComponents() {
 
         document.addEventListener(
             "DOMContentLoaded",
-            () => initializeComponents(),
+            initializeComponents,
             { once: true }
         );
 
@@ -171,7 +153,7 @@ function initializeDocumentationComponents() {
 
 
 // ============================================================
-// 8. GLOBAL COMPONENT REGISTRATION
+// 7. GLOBAL COMPONENT REGISTRATION
 // ============================================================
 
 /**
@@ -188,14 +170,14 @@ Object.assign(window, {
 
 
 // ============================================================
-// 9. AUTOMATIC INITIALIZATION
+// 8. AUTOMATIC INITIALIZATION
 // ============================================================
 
 initializeDocumentationComponents();
 
 
 // ============================================================
-// 10. MODULE EXPORTS
+// 9. MODULE EXPORTS
 // ============================================================
 
 export {
