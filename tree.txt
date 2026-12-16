@@ -3,9 +3,6 @@
 ├── README.md
 ├── assets
 │   ├── css
-│   │   ├── assets
-│   │   │   └── js
-│   │   │       └── docs.js
 │   │   └── docs.css
 │   └── js
 │       ├── docs.js
@@ -14,4 +11,4 @@
 ├── index.html
 └── tree.txt
 
-6 directories, 9 files
+4 directories, 8 files
