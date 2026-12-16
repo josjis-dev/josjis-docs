@@ -12,7 +12,9 @@
 │       ├── header.js
 │       ├── navigation.js
 │       └── search.js
+├── getting-started
+│   └── index.html
 ├── index.html
 └── tree.txt
 
-4 directories, 12 files
+5 directories, 13 files
