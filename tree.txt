@@ -8,9 +8,10 @@
 │   │   │       └── docs.js
 │   │   └── docs.css
 │   └── js
+│       ├── docs.js
 │       ├── navigation.js
 │       └── search.js
 ├── index.html
 └── tree.txt
 
-6 directories, 8 files
+6 directories, 9 files
