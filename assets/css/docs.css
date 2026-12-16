@@ -1,3 +1,4 @@
+
 /* ============================================================
    JOSJIS DOCUMENTATION
    Main Documentation Stylesheet
@@ -263,11 +264,11 @@ input {
 }
 
 .docs-header-link:hover,
-.docs-header-link.active {
+.docs-header-link.is-active {
     color: var(--docs-primary-light);
 }
 
-.docs-header-link.active::after {
+.docs-header-link.is-active::after {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -308,10 +309,15 @@ input {
     border-color: var(--docs-border-hover);
 }
 
+/* Mobile Menu Toggle */
+
 .docs-menu-toggle {
     display: none;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
     width: 42px;
     height: 42px;
     padding: 0;
@@ -319,11 +325,39 @@ input {
     background: var(--docs-surface);
     border: 1px solid var(--docs-border);
     border-radius: var(--docs-radius-sm);
-    transition: border-color var(--docs-transition);
+    transition:
+        background var(--docs-transition),
+        border-color var(--docs-transition);
 }
 
 .docs-menu-toggle:hover {
+    background: var(--docs-surface-hover);
     border-color: var(--docs-border-hover);
+}
+
+.docs-menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    flex-shrink: 0;
+    background: var(--docs-text);
+    border-radius: 10px;
+    opacity: 1;
+    transition:
+        transform var(--docs-transition),
+        opacity 0.2s ease;
+}
+
+.docs-menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.docs-menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.docs-menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 .docs-menu-toggle:focus-visible,
@@ -351,9 +385,23 @@ input {
     box-shadow: var(--docs-shadow);
 }
 
-.docs-mobile-navigation.is-open {
+/* Respect the HTML hidden attribute */
+
+.docs-mobile-navigation[hidden] {
+    display: none !important;
+}
+
+/* Show navigation when JavaScript removes hidden */
+
+.docs-mobile-navigation:not([hidden]) {
     display: flex;
     flex-direction: column;
+}
+
+.docs-mobile-navigation nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 .docs-mobile-navigation .docs-header-link {
@@ -365,18 +413,32 @@ input {
 }
 
 .docs-mobile-navigation .docs-header-link:hover,
-.docs-mobile-navigation .docs-header-link.active {
+.docs-mobile-navigation .docs-header-link.is-active {
+    color: var(--docs-primary-light);
     background: var(--docs-surface);
 }
 
-.docs-mobile-navigation .docs-header-link.active::after {
+.docs-mobile-navigation .docs-header-link.is-active::after {
     display: none;
 }
 
 .docs-mobile-main-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     margin-top: 8px;
+    padding: 13px 12px;
     color: var(--docs-primary-light);
+    font-size: 13px;
     font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--docs-radius-sm);
+    transition: background var(--docs-transition);
+}
+
+.docs-mobile-main-link:hover {
+    background: var(--docs-surface);
 }
 
 /* ------------------------------------------------------------
