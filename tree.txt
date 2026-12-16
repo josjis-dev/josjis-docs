@@ -17,6 +17,8 @@
 ├── getting-started
 │   └── index.html
 ├── index.html
+├── liquidity
+│   └── index.html
 ├── staking
 │   └── index.html
 ├── token
@@ -25,4 +27,4 @@
 └── wallet
     └── index.html
 
-9 directories, 17 files
+10 directories, 18 files
