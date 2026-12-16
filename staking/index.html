@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0914">
+
+    <title>JJS Staking | JosJis Documentation</title>
+
+    <meta
+        name="description"
+        content="Learn about JosJis JJS staking, staking mechanics, wallet requirements, smart contract information, and security considerations."
+    >
+
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://docs.josjis.dev/staking/">
+
+    <link
+        rel="icon"
+        href="https://josjis.dev/assets/images/josjis-logo-circle.png"
+    >
+
+    <link rel="stylesheet" href="/assets/css/docs.css">
+
+    <script type="module" src="/assets/js/components.js"></script>
+    <script type="module" src="/assets/js/docs.js"></script>
+</head>
+
+<body>
+
+    <div data-josjis-header></div>
+
+    <main class="docs-main">
+
+        <section class="docs-hero">
+            <div class="docs-container">
+
+                <span class="docs-eyebrow">JOSJIS STAKING</span>
+
+                <h1>JJS Staking</h1>
+
+                <p>
+                    Learn how the JosJis staking application works,
+                    understand its smart contract, and explore
+                    the staking process.
+                </p>
+
+                <a
+                    href="https://staking.josjis.dev/"
+                    class="docs-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visit Staking Application
+                </a>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>What Is JJS Staking?</h2>
+
+                <p>
+                    JJS Staking is a smart contract-based application
+                    within the JosJis ecosystem. It allows eligible
+                    users to deposit JJS tokens into the staking
+                    contract according to its configured rules.
+                </p>
+
+                <p>
+                    The application manages staking positions,
+                    staking durations, and reward calculations
+                    according to the deployed contract logic.
+                </p>
+
+                <p>
+                    Staking involves blockchain transactions and
+                    carries technical risks. Users should understand
+                    the contract rules before participating.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>How Staking Works</h2>
+
+                <div class="docs-grid">
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">01</span>
+
+                        <h3>Connect Your Wallet</h3>
+
+                        <p>
+                            Connect a compatible Web3 wallet
+                            configured for Polygon Mainnet.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">02</span>
+
+                        <h3>Choose a Staking Option</h3>
+
+                        <p>
+                            Review the available staking durations
+                            and their applicable contract parameters.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">03</span>
+
+                        <h3>Approve JJS</h3>
+
+                        <p>
+                            If requested, approve the staking
+                            contract to use the required amount
+                            of JJS tokens.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">04</span>
+
+                        <h3>Stake JJS</h3>
+
+                        <p>
+                            Confirm the staking transaction
+                            in your wallet.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">05</span>
+
+                        <h3>Monitor Your Position</h3>
+
+                        <p>
+                            Review your staking position and
+                            its status through the application.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <span class="docs-card-number">06</span>
+
+                        <h3>Unstake or Claim</h3>
+
+                        <p>
+                            Follow the contract's rules to withdraw
+                            eligible principal or claim available
+                            rewards.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Staking Requirements</h2>
+
+                <p>
+                    Before using the staking application,
+                    make sure you have prepared the following:
+                </p>
+
+                <div class="docs-card">
+
+                    <ul>
+                        <li>
+                            A compatible Web3 wallet.
+                        </li>
+                        <li>
+                            Access to Polygon Mainnet.
+                        </li>
+                        <li>
+                            JJS tokens available in your wallet.
+                        </li>
+                        <li>
+                            Sufficient POL to pay network fees.
+                        </li>
+                        <li>
+                            An understanding of the staking rules
+                            and contract interactions.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <a href="/wallet/">Read Wallet Guide</a>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Staking Smart Contract</h2>
+
+                <p>
+                    The JosJis staking application interacts
+                    with a smart contract deployed on Polygon Mainnet.
+                </p>
+
+                <div class="docs-card">
+
+                    <h3>Contract Information</h3>
+
+                    <ul>
+                        <li><strong>Network:</strong> Polygon Mainnet</li>
+                        <li><strong>Chain ID:</strong> 137</li>
+                        <li><strong>Contract Type:</strong> Staking</li>
+                        <li><strong>Solidity Version:</strong> 0.8.39</li>
+                    </ul>
+
+                    <p><strong>Contract Address:</strong></p>
+
+                    <p>
+                        <code>
+                            0x9b196084F6650bf5A1f38d2Abc0f93358Dc31382
+                        </code>
+                    </p>
+
+                    <a
+                        href="https://polygonscan.com/address/0x9b196084F6650bf5A1f38d2Abc0f93358Dc31382"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Staking Contract on PolygonScan
+                    </a>
+
+                </div>
+
+                <p>
+                    Always verify the contract address before
+                    approving tokens or submitting transactions.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Staking Duration and Rewards</h2>
+
+                <p>
+                    Staking duration and reward calculations
+                    are determined by the staking contract's
+                    configuration and rules.
+                </p>
+
+                <div class="docs-card">
+
+                    <h3>Important Considerations</h3>
+
+                    <ul>
+                        <li>
+                            Review the available staking duration
+                            before creating a position.
+                        </li>
+                        <li>
+                            Understand how the contract calculates
+                            rewards.
+                        </li>
+                        <li>
+                            Check when a staking position becomes
+                            eligible for withdrawal.
+                        </li>
+                        <li>
+                            Verify reward availability before
+                            expecting a claim to succeed.
+                        </li>
+                        <li>
+                            Network fees apply to blockchain
+                            transactions.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <p>
+                    This documentation does not promise any
+                    particular reward amount or financial outcome.
+                    Actual results depend on contract rules,
+                    available reward funds, and transaction execution.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Understanding Staking Transactions</h2>
+
+                <div class="docs-grid">
+
+                    <article class="docs-card">
+                        <h3>Token Approval</h3>
+
+                        <p>
+                            Allows the staking contract to transfer
+                            the approved amount of JJS from your wallet
+                            when you stake.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <h3>Stake Transaction</h3>
+
+                        <p>
+                            Deposits JJS into the staking contract
+                            and creates a staking position according
+                            to the contract rules.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <h3>Unstake Transaction</h3>
+
+                        <p>
+                            Requests withdrawal of eligible staked
+                            tokens according to the position's
+                            conditions.
+                        </p>
+                    </article>
+
+                    <article class="docs-card">
+                        <h3>Reward Claim</h3>
+
+                        <p>
+                            Requests the transfer of available
+                            staking rewards when the contract
+                            permits the claim.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Security and Risks</h2>
+
+                <p>
+                    Interacting with smart contracts involves
+                    risks. Review the contract information and
+                    understand each transaction before signing.
+                </p>
+
+                <div class="docs-card">
+
+                    <h3>Security Checklist</h3>
+
+                    <ul>
+                        <li>
+                            Verify the official staking website URL.
+                        </li>
+                        <li>
+                            Confirm the staking contract address.
+                        </li>
+                        <li>
+                            Review token approval permissions.
+                        </li>
+                        <li>
+                            Never share your private key or
+                            recovery phrase.
+                        </li>
+                        <li>
+                            Keep enough POL for transaction fees.
+                        </li>
+                        <li>
+                            Understand the withdrawal conditions
+                            before staking.
+                        </li>
+                    </ul>
+
+                </div>
+
+                <a href="/security/">Read Security Documentation</a>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="docs-card">
+
+                    <h3>Do I need POL to stake JJS?</h3>
+
+                    <p>
+                        Yes. POL is required to pay Polygon network
+                        transaction fees.
+                    </p>
+
+                    <h3>Does staking require token approval?</h3>
+
+                    <p>
+                        The application may request an ERC-20
+                        approval before transferring JJS into
+                        the staking contract.
+                    </p>
+
+                    <h3>Can I withdraw my JJS at any time?</h3>
+
+                    <p>
+                        Withdrawal availability depends on the
+                        staking position and the rules implemented
+                        in the smart contract.
+                    </p>
+
+                    <h3>Are staking rewards guaranteed?</h3>
+
+                    <p>
+                        No. Users should review the contract's
+                        reward rules and available reward funds.
+                        No fixed financial outcome is guaranteed.
+                    </p>
+
+                    <h3>Where can I verify staking transactions?</h3>
+
+                    <p>
+                        You can inspect transactions and contract
+                        activity through PolygonScan.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="docs-container">
+
+                <h2>Explore More</h2>
+
+                <div class="docs-grid">
+
+                    <article class="docs-card">
+                        <h3>JJS Token</h3>
+
+                        <p>
+                            Learn about the JJS token and
+                            its smart contract.
+                        </p>
+
+                        <a href="/token/">Explore JJS Token</a>
+                    </article>
+
+                    <article class="docs-card">
+                        <h3>Wallet Guide</h3>
+
+                        <p>
+                            Learn how to prepare and connect
+                            your Web3 wallet.
+                        </p>
+
+                        <a href="/wallet/">Read Wallet Guide</a>
+                    </article>
+
+                    <article class="docs-card">
+                        <h3>Liquidity</h3>
+
+                        <p>
+                            Explore liquidity-related features
+                            in the JosJis ecosystem.
+                        </p>
+
+                        <a href="/liquidity/">Explore Liquidity</a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div data-josjis-footer></div>
+
+</body>
+</html>
