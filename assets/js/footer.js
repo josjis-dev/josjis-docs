@@ -34,23 +34,31 @@ const DOCS_FOOTER_SECTIONS = [
         links: [
             {
                 label: "Getting Started",
-                href: "/docs/getting-started/"
+                href: "/getting-started/"
             },
             {
                 label: "About JosJis",
-                href: "/docs/about/"
+                href: "/about/"
             },
             {
                 label: "JJS Token",
-                href: "/docs/token/"
+                href: "/token/"
             },
             {
                 label: "Wallet & App",
-                href: "/docs/wallet/"
+                href: "/wallet/"
+            },
+            {
+                label: "Staking",
+                href: "/staking/"
+            },
+            {
+                label: "Liquidity",
+                href: "/liquidity/"
             },
             {
                 label: "Security",
-                href: "/docs/security/"
+                href: "/security/"
             }
         ]
     },
@@ -80,11 +88,11 @@ const DOCS_FOOTER_SECTIONS = [
         links: [
             {
                 label: "Developers",
-                href: "/docs/developers/"
+                href: "/developers/"
             },
             {
                 label: "FAQ & Support",
-                href: "/docs/faq/"
+                href: "/faq/"
             },
             {
                 label: "X",
