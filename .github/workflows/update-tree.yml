@@ -1,0 +1,63 @@
+name: Update Repository Tree
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - tree.txt
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tree:
+    name: Generate Repository Tree
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Generate Tree File
+        run: |
+          {
+            echo "josjis-docs/"
+            find . \
+              -mindepth 1 \
+              -not -path './.git*' \
+              -not -path './.github/workflows/update-tree.yml' \
+              -not -name 'tree.txt' \
+              | sort \
+              | awk '
+                {
+                  path = substr($0, 3)
+                  count = split(path, parts, "/")
+                  prefix = ""
+
+                  for (i = 1; i < count; i++) {
+                    prefix = prefix "│   "
+                  }
+
+                  if (i == count) {
+                    print prefix "├── " parts[count]
+                  }
+                }
+              '
+          } > tree.txt
+
+      - name: Commit Updated Tree
+        run: |
+          if git diff --quiet -- tree.txt; then
+            echo "Repository tree is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add tree.txt
+          git commit -m "chore: update repository tree"
+          git push
