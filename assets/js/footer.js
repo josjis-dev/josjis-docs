@@ -1,68 +1,174 @@
+/**
+ * ============================================================
+ * PROJECT: JOSJIS DOCUMENTATION
+ * MODULE: DOCUMENTATION FOOTER
+ * FILE: assets/js/footer.js
+ * ============================================================
+ *
+ * PURPOSE:
+ * Renders the shared footer across the documentation website.
+ *
+ * RESPONSIBILITIES:
+ * - Display the JosJis brand.
+ * - Display documentation navigation links.
+ * - Display ecosystem links.
+ * - Display social media links.
+ * - Display the current copyright year.
+ *
+ * ARCHITECTURE:
+ * - Footer initialization is managed by components.js.
+ * - Footer styling is managed by docs.css.
+ *
+ * IMPORTANT:
+ * - Do not initialize the footer automatically.
+ * - Do not import components from the main website.
+ */
+
+// ============================================================
+// 1. FOOTER CONFIGURATION
+// ============================================================
+
 const DOCS_FOOTER_SECTIONS = [
     {
         title: "Documentation",
         links: [
-            { label: "Getting Started", href: "/docs/getting-started/" },
-            { label: "About JosJis", href: "/docs/about/" },
-            { label: "JJS Token", href: "/docs/token/" },
-            { label: "Wallet & App", href: "/docs/wallet/" },
-            { label: "Security", href: "/docs/security/" }
+            {
+                label: "Getting Started",
+                href: "/docs/getting-started/"
+            },
+            {
+                label: "About JosJis",
+                href: "/docs/about/"
+            },
+            {
+                label: "JJS Token",
+                href: "/docs/token/"
+            },
+            {
+                label: "Wallet & App",
+                href: "/docs/wallet/"
+            },
+            {
+                label: "Security",
+                href: "/docs/security/"
+            }
         ]
     },
     {
         title: "Ecosystem",
         links: [
-            { label: "Main Website", href: "https://josjis.dev/" },
-            { label: "Member Area", href: "https://app.josjis.dev/" },
-            { label: "Staking", href: "https://staking.josjis.dev/" },
-            { label: "Liquidity", href: "https://liquidity.josjis.dev/" }
+            {
+                label: "Main Website",
+                href: "https://josjis.dev/"
+            },
+            {
+                label: "Member Area",
+                href: "https://app.josjis.dev/"
+            },
+            {
+                label: "Staking",
+                href: "https://staking.josjis.dev/"
+            },
+            {
+                label: "Liquidity",
+                href: "https://liquidity.josjis.dev/"
+            }
         ]
     },
     {
         title: "Resources",
         links: [
-            { label: "Developers", href: "/docs/developers/" },
-            { label: "FAQ & Support", href: "/docs/faq/" },
-            { label: "X", href: "https://x.com/JosJisToken" },
-            { label: "Telegram", href: "https://t.me/josjis_token" },
-            { label: "TikTok", href: "https://www.tiktok.com/@josjistoken" }
+            {
+                label: "Developers",
+                href: "/docs/developers/"
+            },
+            {
+                label: "FAQ & Support",
+                href: "/docs/faq/"
+            },
+            {
+                label: "X",
+                href: "https://x.com/JosJisToken"
+            },
+            {
+                label: "Telegram",
+                href: "https://t.me/josjis_token"
+            },
+            {
+                label: "TikTok",
+                href: "https://www.tiktok.com/@josjistoken"
+            }
         ]
     }
 ];
 
+
+// ============================================================
+// 2. FOOTER LINK GENERATOR
+// ============================================================
+
 function createFooterSection(section) {
+
     const links = section.links.map((link) => {
+
         const isExternal = link.href.startsWith("https://");
 
         return `
             <li>
                 <a
                     href="${link.href}"
-                    ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                    ${isExternal
+                        ? 'target="_blank" rel="noopener noreferrer"'
+                        : ""}
                 >
                     ${link.label}
-                    ${isExternal ? '<span aria-hidden="true">↗</span>' : ""}
+
+                    ${isExternal
+                        ? '<span aria-hidden="true">&#8599;</span>'
+                        : ""}
                 </a>
             </li>
         `;
+
     }).join("");
 
     return `
         <div class="docs-footer-column">
+
             <h3>${section.title}</h3>
-            <ul>${links}</ul>
+
+            <ul>
+                ${links}
+            </ul>
+
         </div>
     `;
+
 }
 
-function initializeDocsFooter() {
-    const footerMount = document.querySelector("[data-josjis-footer]");
 
-    if (!footerMount || footerMount.dataset.initialized === "true") {
-        return;
+// ============================================================
+// 3. INITIALIZE DOCUMENTATION FOOTER
+// ============================================================
+
+/**
+ * Render and initialize the documentation footer.
+ *
+ * @returns {boolean} Footer initialization status.
+ */
+export function initializeDocsFooter() {
+
+    const footerMount = document.querySelector(
+        "[data-josjis-footer]"
+    );
+
+    if (!footerMount) {
+        return false;
     }
 
-    footerMount.dataset.initialized = "true";
+    if (footerMount.dataset.initialized === "true") {
+        return true;
+    }
 
     const currentYear = new Date().getFullYear();
 
@@ -80,6 +186,7 @@ function initializeDocsFooter() {
                             class="docs-footer-logo-link"
                             aria-label="JosJis Documentation Home"
                         >
+
                             <img
                                 src="https://josjis.dev/assets/images/josjis-logo-circle.png"
                                 alt="JosJis Logo"
@@ -91,6 +198,7 @@ function initializeDocsFooter() {
                                 JosJis
                                 <small>Documentation</small>
                             </span>
+
                         </a>
 
                         <p>
@@ -106,7 +214,9 @@ function initializeDocsFooter() {
                     </div>
 
                     <div class="docs-footer-links">
-                        ${DOCS_FOOTER_SECTIONS.map(createFooterSection).join("")}
+                        ${DOCS_FOOTER_SECTIONS
+                            .map(createFooterSection)
+                            .join("")}
                     </div>
 
                 </div>
@@ -128,14 +238,9 @@ function initializeDocsFooter() {
 
         </footer>
     `;
-}
 
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeDocsFooter,
-        { once: true }
-    );
-} else {
-    initializeDocsFooter();
+    footerMount.dataset.initialized = "true";
+
+    return true;
+
 }
