@@ -16,6 +16,8 @@
 │       └── search.js
 ├── developers
 │   └── index.html
+├── faq
+│   └── index.html
 ├── getting-started
 │   └── index.html
 ├── index.html
@@ -31,4 +33,4 @@
 └── wallet
     └── index.html
 
-12 directories, 20 files
+13 directories, 21 files
