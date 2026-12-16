@@ -17,10 +17,12 @@
 ├── getting-started
 │   └── index.html
 ├── index.html
+├── staking
+│   └── index.html
 ├── token
 │   └── index.html
 ├── tree.txt
 └── wallet
     └── index.html
 
-8 directories, 16 files
+9 directories, 17 files
