@@ -1,3 +1,30 @@
+/**
+ * ============================================================
+ * PROJECT: JOSJIS DOCUMENTATION
+ * MODULE: DOCUMENTATION HEADER
+ * FILE: assets/js/header.js
+ * ============================================================
+ *
+ * PURPOSE:
+ * Renders and manages the documentation website header.
+ *
+ * RESPONSIBILITIES:
+ * - Render the documentation brand.
+ * - Display desktop navigation.
+ * - Display mobile navigation.
+ * - Highlight the active navigation link.
+ * - Handle mobile menu interactions.
+ * - Connect the header search button.
+ *
+ * ARCHITECTURE:
+ * - Header initialization is managed by components.js.
+ * - Header styling is managed by docs.css.
+ */
+
+// ============================================================
+// 1. HEADER NAVIGATION CONFIGURATION
+// ============================================================
+
 const DOCS_HEADER_LINKS = [
     {
         label: "Home",
@@ -29,9 +56,18 @@ const DOCS_HEADER_LINKS = [
     }
 ];
 
+
+// ============================================================
+// 2. NAVIGATION LINK GENERATOR
+// ============================================================
+
 function createNavigationLinks() {
+
+    const currentPath = window.location.pathname;
+
     return DOCS_HEADER_LINKS.map((link) => {
-        const isActive = window.location.pathname === link.href;
+
+        const isActive = currentPath === link.href;
 
         return `
             <a
@@ -42,20 +78,38 @@ function createNavigationLinks() {
                 ${link.label}
             </a>
         `;
+
     }).join("");
+
 }
 
-function initializeDocsHeader() {
-    const headerMount = document.querySelector("[data-josjis-header]");
 
-    if (!headerMount || headerMount.dataset.initialized === "true") {
-        return;
+// ============================================================
+// 3. INITIALIZE DOCUMENTATION HEADER
+// ============================================================
+
+/**
+ * Render and initialize the documentation header.
+ *
+ * @returns {boolean} Header initialization status.
+ */
+export function initializeDocsHeader() {
+
+    const headerMount = document.querySelector(
+        "[data-josjis-header]"
+    );
+
+    if (!headerMount) {
+        return false;
     }
 
-    headerMount.dataset.initialized = "true";
+    if (headerMount.dataset.initialized === "true") {
+        return true;
+    }
 
     headerMount.innerHTML = `
         <header class="docs-site-header">
+
             <div class="docs-header-container">
 
                 <a
@@ -90,9 +144,13 @@ function initializeDocsHeader() {
                         id="docsHeaderSearch"
                         aria-label="Search documentation"
                     >
-                        <span class="docs-search-icon" aria-hidden="true">
+                        <span
+                            class="docs-search-icon"
+                            aria-hidden="true"
+                        >
                             &#9906;
                         </span>
+
                         <span>Search</span>
                     </button>
 
@@ -131,79 +189,188 @@ function initializeDocsHeader() {
                     Visit JosJis Website
                     <span aria-hidden="true">&#8599;</span>
                 </a>
+
             </div>
+
         </header>
     `;
 
-    const menuToggle = document.getElementById("docsMenuToggle");
-    const mobileNavigation = document.getElementById("docsMobileNavigation");
-    const searchButton = document.getElementById("docsHeaderSearch");
+    headerMount.dataset.initialized = "true";
+
+    initializeMobileNavigation(headerMount);
+    initializeHeaderSearch(headerMount);
+
+    return true;
+
+}
+
+
+// ============================================================
+// 4. MOBILE NAVIGATION
+// ============================================================
+
+/**
+ * Initialize mobile navigation interactions.
+ *
+ * @param {HTMLElement} headerMount - Header container.
+ */
+function initializeMobileNavigation(headerMount) {
+
+    const menuToggle = headerMount.querySelector(
+        "#docsMenuToggle"
+    );
+
+    const mobileNavigation = headerMount.querySelector(
+        "#docsMobileNavigation"
+    );
+
+    if (!menuToggle || !mobileNavigation) {
+        return;
+    }
 
     function closeMobileMenu() {
+
         mobileNavigation.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
         menuToggle.classList.remove("is-open");
+
+    }
+
+    function openMobileMenu() {
+
+        mobileNavigation.hidden = false;
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Close navigation menu"
+        );
+
+        menuToggle.classList.add("is-open");
+
     }
 
     menuToggle.addEventListener("click", () => {
+
         const isExpanded =
             menuToggle.getAttribute("aria-expanded") === "true";
 
         if (isExpanded) {
             closeMobileMenu();
-            return;
+        } else {
+            openMobileMenu();
         }
 
-        mobileNavigation.hidden = false;
-        menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", "Close navigation menu");
-        menuToggle.classList.add("is-open");
     });
 
     mobileNavigation.querySelectorAll("a").forEach((link) => {
+
         link.addEventListener("click", closeMobileMenu);
+
     });
 
     document.addEventListener("keydown", (event) => {
+
         if (event.key === "Escape") {
             closeMobileMenu();
         }
+
     });
 
     document.addEventListener("click", (event) => {
+
         if (
             !headerMount.contains(event.target) &&
             !mobileNavigation.hidden
         ) {
             closeMobileMenu();
         }
+
     });
 
+}
+
+
+// ============================================================
+// 5. HEADER SEARCH
+// ============================================================
+
+/**
+ * Connect the header search button to the documentation search.
+ *
+ * @param {HTMLElement} headerMount - Header container.
+ */
+function initializeHeaderSearch(headerMount) {
+
+    const searchButton = headerMount.querySelector(
+        "#docsHeaderSearch"
+    );
+
+    const menuToggle = headerMount.querySelector(
+        "#docsMenuToggle"
+    );
+
+    const mobileNavigation = headerMount.querySelector(
+        "#docsMobileNavigation"
+    );
+
+    if (!searchButton) {
+        return;
+    }
+
     searchButton.addEventListener("click", () => {
-        const searchInput = document.getElementById("docsSearchInput");
+
+        const searchInput = document.getElementById(
+            "docsSearchInput"
+        );
 
         if (searchInput) {
+
             searchInput.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
 
             searchInput.focus();
-            closeMobileMenu();
+
+            if (menuToggle && mobileNavigation) {
+
+                mobileNavigation.hidden = true;
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                menuToggle.classList.remove("is-open");
+
+            }
+
             return;
+
         }
 
         window.location.assign("/#docsSearchInput");
-    });
-}
 
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeDocsHeader,
-        { once: true }
-    );
-} else {
-    initializeDocsHeader();
+    });
+
 }
