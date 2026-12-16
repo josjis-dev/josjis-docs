@@ -1,86 +1,32 @@
-name: Update Repository Tree
+name: Generate Repository Tree
 
 on:
   push:
     branches:
       - main
-    paths-ignore:
-      - tree.txt
-
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-tree:
-    name: Generate Repository Tree
+  generate-tree:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Tree File
-        shell: bash
+      - name: Install tree
+        run: sudo apt-get install -y tree
+
+      - name: Generate tree.txt
+        run: tree -a -I '.git|.github' -o tree.txt
+
+      - name: Commit tree.txt
         run: |
-          python3 <<'PY'
-          from pathlib import Path
-
-          root = Path(".")
-          excluded = {
-              ".git",
-              "tree.txt"
-          }
-
-          def generate_tree(directory, prefix=""):
-              entries = sorted(
-                  [
-                      item for item in directory.iterdir()
-                      if item.name not in excluded
-                      and not (
-                          item.name == ".github"
-                          and item.is_dir()
-                      )
-                  ],
-                  key=lambda item: (not item.is_dir(), item.name.lower())
-              )
-
-              lines = []
-
-              for index, item in enumerate(entries):
-                  is_last = index == len(entries) - 1
-                  branch = "└── " if is_last else "├── "
-
-                  lines.append(prefix + branch + item.name)
-
-                  if item.is_dir():
-                      extension = "    " if is_last else "│   "
-                      lines.extend(
-                          generate_tree(item, prefix + extension)
-                      )
-
-              return lines
-
-          lines = ["josjis-docs/"]
-          lines.extend(generate_tree(root))
-
-          Path("tree.txt").write_text(
-              "\n".join(lines) + "\n",
-              encoding="utf-8"
-          )
-          PY
-
-      - name: Commit Updated Tree
-        run: |
-          if git diff --quiet -- tree.txt; then
-            echo "Repository tree is already up to date."
-            exit 0
-          fi
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add tree.txt
-          git commit -m "chore: update repository tree"
+          git diff --cached --quiet || git commit -m "Update repository tree"
           git push
