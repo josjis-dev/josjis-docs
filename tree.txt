@@ -17,6 +17,8 @@
 ├── getting-started
 │   └── index.html
 ├── index.html
+├── token
+│   └── index.html
 └── tree.txt
 
-6 directories, 14 files
+7 directories, 15 files
