@@ -1,34 +1,71 @@
 /**
  * ============================================================
- * PROJECT: JOSJIS
+ * PROJECT: JOSJIS DOCUMENTATION
  * MODULE: DOCUMENTATION NAVIGATION
  * ============================================================
+ *
+ * PURPOSE:
+ * Manages navigation behavior across documentation pages.
+ *
+ * RESPONSIBILITIES:
+ * - Detect the current documentation page.
+ * - Update active navigation links.
+ * - Set accessible current-page attributes.
+ * - Handle internal anchor navigation.
+ *
+ * NOTE:
+ * Mobile menu interactions are managed by header.js.
  */
 
-const NAVIGATION_CONFIG = {
+// ============================================================
+// 1. NAVIGATION CONFIGURATION
+// ============================================================
+
+const NAVIGATION_CONFIG = Object.freeze({
     activeClass: "active",
-    mobileMenuClass: "docs-mobile-menu-open",
-    currentPageAttribute: "aria-current",
-    mobileBreakpoint: 768
-};
+    currentPageAttribute: "aria-current"
+});
+
+
+// ============================================================
+// 2. NORMALIZE URL PATH
+// ============================================================
 
 /**
- * Normalize a URL path.
+ * Normalize a URL path for comparison.
+ *
+ * @param {string} path - URL pathname.
+ * @returns {string} Normalized pathname.
  */
 function normalizePath(path) {
+
     if (!path || path === "/") {
         return "/";
     }
 
     return path.replace(/\/+$/, "") + "/";
+
 }
+
+
+// ============================================================
+// 3. CHECK CURRENT PAGE
+// ============================================================
 
 /**
  * Determine whether a navigation link matches the current page.
+ *
+ * @param {HTMLAnchorElement} link - Navigation link.
+ * @returns {boolean} Whether the link matches the current page.
  */
 function isCurrentPage(link) {
+
     try {
-        const linkUrl = new URL(link.href, window.location.origin);
+
+        const linkUrl = new URL(
+            link.href,
+            window.location.origin
+        );
 
         if (linkUrl.origin !== window.location.origin) {
             return false;
@@ -38,20 +75,31 @@ function isCurrentPage(link) {
             normalizePath(linkUrl.pathname) ===
             normalizePath(window.location.pathname)
         );
+
     } catch (error) {
+
         return false;
+
     }
+
 }
+
+
+// ============================================================
+// 4. UPDATE ACTIVE NAVIGATION
+// ============================================================
 
 /**
  * Update active navigation links.
  */
 function updateActiveNavigation() {
+
     const links = document.querySelectorAll(
         "[data-docs-nav] a[href]"
     );
 
     links.forEach((link) => {
+
         const active = isCurrentPage(link);
 
         link.classList.toggle(
@@ -60,146 +108,50 @@ function updateActiveNavigation() {
         );
 
         if (active) {
+
             link.setAttribute(
                 NAVIGATION_CONFIG.currentPageAttribute,
                 "page"
             );
+
         } else {
+
             link.removeAttribute(
                 NAVIGATION_CONFIG.currentPageAttribute
             );
+
         }
+
     });
+
 }
 
-/**
- * Close the documentation mobile menu.
- */
-function closeMobileMenu(menu, toggle) {
-    if (!menu || !toggle) {
-        return;
-    }
 
-    menu.classList.remove(
-        NAVIGATION_CONFIG.mobileMenuClass
-    );
-
-    toggle.setAttribute("aria-expanded", "false");
-
-    document.body.classList.remove("docs-menu-open");
-}
+// ============================================================
+// 5. INITIALIZE ANCHOR NAVIGATION
+// ============================================================
 
 /**
- * Initialize mobile navigation.
- *
- * Supported markup:
- *
- * <button data-docs-menu-toggle aria-expanded="false">
- *     Menu
- * </button>
- *
- * <nav data-docs-mobile-menu>
- *     ...
- * </nav>
- */
-function initializeMobileNavigation() {
-    const toggle = document.querySelector(
-        "[data-docs-menu-toggle]"
-    );
-
-    const menu = document.querySelector(
-        "[data-docs-mobile-menu]"
-    );
-
-    if (!toggle || !menu) {
-        return;
-    }
-
-    if (toggle.dataset.docsNavigationInitialized === "true") {
-        return;
-    }
-
-    toggle.dataset.docsNavigationInitialized = "true";
-
-    if (!toggle.hasAttribute("aria-expanded")) {
-        toggle.setAttribute("aria-expanded", "false");
-    }
-
-    if (!toggle.hasAttribute("aria-controls")) {
-        if (!menu.id) {
-            menu.id = "docs-mobile-navigation";
-        }
-
-        toggle.setAttribute("aria-controls", menu.id);
-    }
-
-    toggle.addEventListener("click", () => {
-        const isOpen =
-            menu.classList.toggle(
-                NAVIGATION_CONFIG.mobileMenuClass
-            );
-
-        toggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-
-        document.body.classList.toggle(
-            "docs-menu-open",
-            isOpen
-        );
-    });
-
-    menu.addEventListener("click", (event) => {
-        const link = event.target.closest("a");
-
-        if (link) {
-            closeMobileMenu(menu, toggle);
-        }
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeMobileMenu(menu, toggle);
-            toggle.focus();
-        }
-    });
-
-    document.addEventListener("click", (event) => {
-        if (
-            !menu.contains(event.target) &&
-            !toggle.contains(event.target)
-        ) {
-            closeMobileMenu(menu, toggle);
-        }
-    });
-
-    window.addEventListener("resize", () => {
-        if (
-            window.innerWidth >
-            NAVIGATION_CONFIG.mobileBreakpoint
-        ) {
-            closeMobileMenu(menu, toggle);
-        }
-    });
-}
-
-/**
- * Initialize anchor navigation.
+ * Initialize internal anchor navigation.
  */
 function initializeAnchorNavigation() {
+
     const links = document.querySelectorAll(
         'a[href^="#"]'
     );
 
     links.forEach((link) => {
-        if (link.dataset.docsAnchorInitialized === "true") {
+
+        if (
+            link.dataset.docsAnchorInitialized === "true"
+        ) {
             return;
         }
 
         link.dataset.docsAnchorInitialized = "true";
 
         link.addEventListener("click", (event) => {
+
             const targetId = link.getAttribute("href");
 
             if (!targetId || targetId === "#") {
@@ -209,9 +161,13 @@ function initializeAnchorNavigation() {
             let target;
 
             try {
+
                 target = document.querySelector(targetId);
+
             } catch (error) {
+
                 return;
+
             }
 
             if (!target) {
@@ -220,12 +176,12 @@ function initializeAnchorNavigation() {
 
             event.preventDefault();
 
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
             target.scrollIntoView({
-                behavior: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches
-                    ? "auto"
-                    : "smooth",
+                behavior: prefersReducedMotion ? "auto" : "smooth",
                 block: "start"
             });
 
@@ -233,20 +189,54 @@ function initializeAnchorNavigation() {
                 target.setAttribute("tabindex", "-1");
             }
 
-            target.focus({ preventScroll: true });
+            target.focus({
+                preventScroll: true
+            });
+
         });
+
     });
+
 }
+
+
+// ============================================================
+// 6. INITIALIZE DOCUMENTATION NAVIGATION
+// ============================================================
 
 /**
- * Initialize documentation navigation.
+ * Initialize documentation navigation features.
+ *
+ * @returns {Object} Initialization status.
  */
 export function initializeNavigation() {
+
     updateActiveNavigation();
-    initializeMobileNavigation();
+
     initializeAnchorNavigation();
 
+    const result = {
+        activeNavigation: true,
+        anchorNavigation: true
+    };
+
     console.info(
-        "JosJis Documentation navigation initialized."
+        "[JosJis Documentation] Navigation initialized.",
+        result
     );
+
+    return result;
+
 }
+
+
+// ============================================================
+// 7. MODULE EXPORTS
+// ============================================================
+
+export {
+    normalizePath,
+    isCurrentPage,
+    updateActiveNavigation,
+    initializeAnchorNavigation
+};
