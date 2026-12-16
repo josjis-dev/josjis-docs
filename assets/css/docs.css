@@ -53,13 +53,14 @@ html {
     width: 100%;
     min-width: 320px;
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: calc(var(--docs-header-height) + 14px);
     overflow-x: clip;
 }
 
 body {
     width: 100%;
     min-width: 320px;
+    min-height: 100vh;
     margin: 0;
     background: var(--docs-bg);
     color: var(--docs-text);
@@ -73,10 +74,13 @@ body {
     line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 button,
-input {
+input,
+textarea,
+select {
     font: inherit;
 }
 
@@ -163,6 +167,10 @@ input {
     text-align: center;
 }
 
+.docs-section-heading .docs-eyebrow {
+    margin-bottom: 14px;
+}
+
 .docs-section-heading h2 {
     margin: 0 0 14px;
     color: var(--docs-text);
@@ -241,13 +249,17 @@ input {
 
 .docs-header-link {
     position: relative;
+    display: inline-flex;
+    align-items: center;
     padding: 8px 0;
     color: var(--docs-text-secondary);
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: color var(--docs-transition);
+    transition:
+        color var(--docs-transition),
+        background var(--docs-transition);
 }
 
 .docs-header-link:hover,
@@ -286,7 +298,9 @@ input {
     border-radius: var(--docs-radius-sm);
     font-size: 12px;
     font-weight: 600;
-    transition: all var(--docs-transition);
+    transition:
+        background var(--docs-transition),
+        border-color var(--docs-transition);
 }
 
 .docs-search-button:hover {
@@ -305,10 +319,16 @@ input {
     background: var(--docs-surface);
     border: 1px solid var(--docs-border);
     border-radius: var(--docs-radius-sm);
+    transition: border-color var(--docs-transition);
 }
 
 .docs-menu-toggle:hover {
     border-color: var(--docs-border-hover);
+}
+
+.docs-menu-toggle:focus-visible,
+.docs-search-button:focus-visible {
+    outline-offset: 3px;
 }
 
 /* ------------------------------------------------------------
@@ -323,7 +343,9 @@ input {
     left: 0;
     z-index: 999;
     width: 100%;
+    max-height: calc(100vh - var(--docs-header-height));
     padding: 12px 24px 22px;
+    overflow-y: auto;
     background: var(--docs-bg-secondary);
     border-bottom: 1px solid var(--docs-border);
     box-shadow: var(--docs-shadow);
@@ -380,12 +402,10 @@ input {
         );
 }
 
-.docs-hero::before {
+.docs-hero::before,
+.docs-hero::after {
     position: absolute;
-    top: -180px;
     left: 50%;
-    width: 550px;
-    height: 550px;
     border: 1px solid rgba(167, 139, 250, 0.08);
     border-radius: 50%;
     transform: translateX(-50%);
@@ -393,17 +413,17 @@ input {
     pointer-events: none;
 }
 
+.docs-hero::before {
+    top: -180px;
+    width: 550px;
+    height: 550px;
+}
+
 .docs-hero::after {
-    position: absolute;
     top: -120px;
-    left: 50%;
     width: 400px;
     height: 400px;
-    border: 1px solid rgba(167, 139, 250, 0.07);
-    border-radius: 50%;
-    transform: translateX(-50%);
-    content: "";
-    pointer-events: none;
+    border-color: rgba(167, 139, 250, 0.07);
 }
 
 .docs-hero > .docs-container {
@@ -541,41 +561,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   9. DOCUMENTATION SECTION
-   ------------------------------------------------------------ */
-
-.docs-section {
-    padding: 90px 0;
-}
-
-.docs-section-heading {
-    max-width: 680px;
-    margin: 0 auto 45px;
-    text-align: center;
-}
-
-.docs-section-heading .docs-eyebrow {
-    margin-bottom: 14px;
-}
-
-.docs-section-heading h2 {
-    margin: 0 0 14px;
-    color: var(--docs-text);
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -0.8px;
-}
-
-.docs-section-heading p {
-    margin: 0;
-    color: var(--docs-text-secondary);
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-/* ------------------------------------------------------------
-   10. DOCUMENTATION GRID AND CARDS
+   9. DOCUMENTATION GRID AND CARDS
    ------------------------------------------------------------ */
 
 .docs-grid {
@@ -660,7 +646,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   11. ECOSYSTEM SECTION
+   10. ECOSYSTEM SECTION
    ------------------------------------------------------------ */
 
 .docs-ecosystem {
@@ -689,7 +675,10 @@ input {
     border: 1px solid var(--docs-border);
     border-radius: var(--docs-radius-md);
     text-decoration: none;
-    transition: all var(--docs-transition);
+    transition:
+        background var(--docs-transition),
+        border-color var(--docs-transition),
+        transform var(--docs-transition);
 }
 
 .ecosystem-card:hover {
@@ -737,7 +726,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   12. BOTTOM CALL TO ACTION
+   11. BOTTOM CALL TO ACTION
    ------------------------------------------------------------ */
 
 .docs-bottom {
@@ -783,7 +772,9 @@ input {
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    transition: all var(--docs-transition);
+    transition:
+        background var(--docs-transition),
+        transform var(--docs-transition);
 }
 
 .docs-primary-button:hover {
@@ -792,7 +783,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   13. DOCUMENTATION FOOTER
+   12. DOCUMENTATION FOOTER
    ------------------------------------------------------------ */
 
 .docs-site-footer {
@@ -816,8 +807,8 @@ input {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
     gap: 55px;
-    padding-bottom: 45px;
     min-width: 0;
+    padding-bottom: 45px;
 }
 
 .docs-footer-brand {
@@ -953,7 +944,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   14. RESPONSIVE TABLET
+   13. RESPONSIVE TABLET
    ------------------------------------------------------------ */
 
 @media (max-width: 1024px) {
@@ -990,7 +981,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   15. RESPONSIVE MOBILE
+   14. RESPONSIVE MOBILE
    ------------------------------------------------------------ */
 
 @media (max-width: 768px) {
@@ -1071,7 +1062,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   16. SMALL MOBILE
+   15. SMALL MOBILE
    ------------------------------------------------------------ */
 
 @media (max-width: 600px) {
@@ -1205,7 +1196,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   17. EXTRA SMALL MOBILE
+   16. EXTRA SMALL MOBILE
    ------------------------------------------------------------ */
 
 @media (max-width: 360px) {
@@ -1285,7 +1276,7 @@ input {
 }
 
 /* ------------------------------------------------------------
-   18. REDUCED MOTION
+   17. REDUCED MOTION
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
