@@ -19,6 +19,8 @@
 ├── index.html
 ├── token
 │   └── index.html
-└── tree.txt
+├── tree.txt
+└── wallet
+    └── index.html
 
-7 directories, 15 files
+8 directories, 16 files
