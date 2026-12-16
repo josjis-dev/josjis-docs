@@ -62,12 +62,13 @@ const DOCS_HEADER_LINKS = [
 // ============================================================
 
 function createNavigationLinks() {
-
-    const currentPath = window.location.pathname;
+    const currentPath = normalizePath(
+        window.location.pathname
+    );
 
     return DOCS_HEADER_LINKS.map((link) => {
-
-        const isActive = currentPath === link.href;
+        const isActive =
+            currentPath === normalizePath(link.href);
 
         return `
             <a
@@ -78,9 +79,27 @@ function createNavigationLinks() {
                 ${link.label}
             </a>
         `;
-
     }).join("");
+}
 
+
+/**
+ * Normalize a navigation path.
+ *
+ * @param {string} path - Original URL path.
+ * @returns {string} Normalized URL path.
+ */
+function normalizePath(path) {
+    const normalized = String(path || "/")
+        .replace(/\/+/g, "/");
+
+    if (normalized === "/") {
+        return "/";
+    }
+
+    return normalized.endsWith("/")
+        ? normalized
+        : `${normalized}/`;
 }
 
 
@@ -94,7 +113,6 @@ function createNavigationLinks() {
  * @returns {boolean} Header initialization status.
  */
 export function initializeDocsHeader() {
-
     const headerMount = document.querySelector(
         "[data-josjis-header]"
     );
@@ -201,7 +219,6 @@ export function initializeDocsHeader() {
     initializeHeaderSearch(headerMount);
 
     return true;
-
 }
 
 
@@ -215,7 +232,6 @@ export function initializeDocsHeader() {
  * @param {HTMLElement} headerMount - Header container.
  */
 function initializeMobileNavigation(headerMount) {
-
     const menuToggle = headerMount.querySelector(
         "#docsMenuToggle"
     );
@@ -228,8 +244,10 @@ function initializeMobileNavigation(headerMount) {
         return;
     }
 
+    /**
+     * Close the mobile navigation.
+     */
     function closeMobileMenu() {
-
         mobileNavigation.hidden = true;
 
         menuToggle.setAttribute(
@@ -243,11 +261,13 @@ function initializeMobileNavigation(headerMount) {
         );
 
         menuToggle.classList.remove("is-open");
-
+        mobileNavigation.classList.remove("is-open");
     }
 
+    /**
+     * Open the mobile navigation.
+     */
     function openMobileMenu() {
-
         mobileNavigation.hidden = false;
 
         menuToggle.setAttribute(
@@ -261,11 +281,10 @@ function initializeMobileNavigation(headerMount) {
         );
 
         menuToggle.classList.add("is-open");
-
+        mobileNavigation.classList.add("is-open");
     }
 
     menuToggle.addEventListener("click", () => {
-
         const isExpanded =
             menuToggle.getAttribute("aria-expanded") === "true";
 
@@ -274,34 +293,36 @@ function initializeMobileNavigation(headerMount) {
         } else {
             openMobileMenu();
         }
-
     });
 
     mobileNavigation.querySelectorAll("a").forEach((link) => {
-
         link.addEventListener("click", closeMobileMenu);
-
     });
 
     document.addEventListener("keydown", (event) => {
-
-        if (event.key === "Escape") {
+        if (
+            event.key === "Escape" &&
+            !mobileNavigation.hidden
+        ) {
             closeMobileMenu();
+            menuToggle.focus();
         }
-
     });
 
     document.addEventListener("click", (event) => {
-
         if (
             !headerMount.contains(event.target) &&
             !mobileNavigation.hidden
         ) {
             closeMobileMenu();
         }
-
     });
 
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            closeMobileMenu();
+        }
+    });
 }
 
 
@@ -315,7 +336,6 @@ function initializeMobileNavigation(headerMount) {
  * @param {HTMLElement} headerMount - Header container.
  */
 function initializeHeaderSearch(headerMount) {
-
     const searchButton = headerMount.querySelector(
         "#docsHeaderSearch"
     );
@@ -333,13 +353,30 @@ function initializeHeaderSearch(headerMount) {
     }
 
     searchButton.addEventListener("click", () => {
-
         const searchInput = document.getElementById(
             "docsSearchInput"
         );
 
-        if (searchInput) {
+        if (mobileNavigation) {
+            mobileNavigation.hidden = true;
+            mobileNavigation.classList.remove("is-open");
+        }
 
+        if (menuToggle) {
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+
+            menuToggle.classList.remove("is-open");
+        }
+
+        if (searchInput) {
             searchInput.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
@@ -347,30 +384,9 @@ function initializeHeaderSearch(headerMount) {
 
             searchInput.focus();
 
-            if (menuToggle && mobileNavigation) {
-
-                mobileNavigation.hidden = true;
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-
-                menuToggle.classList.remove("is-open");
-
-            }
-
             return;
-
         }
 
         window.location.assign("/#docsSearchInput");
-
     });
-
 }
