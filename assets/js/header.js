@@ -32,27 +32,27 @@ const DOCS_HEADER_LINKS = [
     },
     {
         label: "Getting Started",
-        href: "/docs/getting-started/"
+        href: "/getting-started/"
     },
     {
         label: "Token",
-        href: "/docs/token/"
+        href: "/token/"
     },
     {
         label: "Staking",
-        href: "/docs/staking/"
+        href: "/staking/"
     },
     {
         label: "Liquidity",
-        href: "/docs/liquidity/"
+        href: "/liquidity/"
     },
     {
         label: "Developers",
-        href: "/docs/developers/"
+        href: "/developers/"
     },
     {
         label: "FAQ",
-        href: "/docs/faq/"
+        href: "/faq/"
     }
 ];
 
