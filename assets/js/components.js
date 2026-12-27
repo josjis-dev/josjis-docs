@@ -1,59 +1,17 @@
 /**
- * ============================================================
- * PROJECT: JOSJIS DOCUMENTATION
- * MODULE: SHARED UI COMPONENTS
- * FILE: assets/js/components.js
- * ============================================================
- *
- * PURPOSE:
- * Manages reusable interface components across the
- * JosJis Documentation website.
- *
- * RESPONSIBILITIES:
- * - Initialize the documentation header.
- * - Initialize the documentation footer.
- * - Prevent duplicate component initialization.
- * - Support pages with optional component containers.
- * - Expose component initialization functions globally.
- *
- * ARCHITECTURE:
- * - Header rendering is handled by header.js.
- * - Footer rendering is handled by footer.js.
- * - Documentation functionality is handled by docs.js.
+ * Manages reusable interface components across the documentation website.
  */
-
-// ============================================================
-// 1. IMPORT DOCUMENTATION COMPONENTS
-// ============================================================
 
 import { initializeDocsHeader } from "./header.js";
 import { initializeDocsFooter } from "./footer.js";
-
-
-// ============================================================
-// 2. COMPONENT SELECTORS
-// ============================================================
 
 const COMPONENT_SELECTORS = Object.freeze({
     header: "[data-josjis-header]",
     footer: "[data-josjis-footer]"
 });
 
-
-// ============================================================
-// 3. INITIALIZE HEADER
-// ============================================================
-
-/**
- * Initialize the documentation header.
- *
- * @returns {boolean} Initialization status.
- */
-function initializeHeader() {
-
-    const headerMount = document.querySelector(
-        COMPONENT_SELECTORS.header
-    );
+async function initializeHeader() {
+    const headerMount = document.querySelector(COMPONENT_SELECTORS.header);
 
     if (!headerMount) {
         return false;
@@ -63,25 +21,24 @@ function initializeHeader() {
         return true;
     }
 
-    return initializeDocsHeader();
+    if (headerMount.dataset.initializing === "true") {
+        return headerMount.initializationPromise || false;
+    }
 
+    headerMount.dataset.initializing = "true";
+    const initializationPromise = initializeDocsHeader();
+    headerMount.initializationPromise = initializationPromise;
+
+    try {
+        return await initializationPromise;
+    } finally {
+        delete headerMount.dataset.initializing;
+        delete headerMount.initializationPromise;
+    }
 }
 
-
-// ============================================================
-// 4. INITIALIZE FOOTER
-// ============================================================
-
-/**
- * Initialize the documentation footer.
- *
- * @returns {boolean} Initialization status.
- */
 function initializeFooter() {
-
-    const footerMount = document.querySelector(
-        COMPONENT_SELECTORS.footer
-    );
+    const footerMount = document.querySelector(COMPONENT_SELECTORS.footer);
 
     if (!footerMount) {
         return false;
@@ -92,93 +49,52 @@ function initializeFooter() {
     }
 
     return initializeDocsFooter();
-
 }
 
-
-// ============================================================
-// 5. INITIALIZE ALL COMPONENTS
-// ============================================================
-
-/**
- * Initialize all available documentation components.
- *
- * @returns {Object} Component initialization results.
- */
-function initializeComponents() {
-
-    const headerInitialized = initializeHeader();
-    const footerInitialized = initializeFooter();
+async function initializeComponents() {
+    const [headerInitialized, footerInitialized] = await Promise.all([
+        initializeHeader(),
+        Promise.resolve(initializeFooter())
+    ]);
 
     const result = {
         initialized: true,
         header: headerInitialized,
-        footer: footerInitialized
+        footer: footerInitialized,
+        success: headerInitialized && footerInitialized
     };
 
-    console.info(
-        "[JosJis Documentation] Components initialized.",
-        result
-    );
-
-    return result;
-
-}
-
-
-// ============================================================
-// 6. INITIALIZE DOCUMENTATION COMPONENTS
-// ============================================================
-
-/**
- * Initialize components after the document is ready.
- */
-function initializeDocumentationComponents() {
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            initializeComponents,
-            { once: true }
-        );
-
-        return;
-
+    if (result.success) {
+        console.info("[JosJis Documentation] Components initialized.", result);
+    } else {
+        console.warn("[JosJis Documentation] Components initialized with errors.", result);
     }
 
-    initializeComponents();
-
+    return result;
 }
 
+function initializeDocumentationComponents() {
+    if (document.readyState === "loading") {
+        return new Promise(resolve => {
+            document.addEventListener("DOMContentLoaded", () => {
+                initializeComponents().then(resolve);
+            }, { once: true });
+        });
+    }
 
-// ============================================================
-// 7. GLOBAL COMPONENT REGISTRATION
-// ============================================================
+    return initializeComponents();
+}
 
-/**
- * Expose component functions globally.
- */
 Object.assign(window, {
-
     initializeComponents,
     initializeHeader,
     initializeFooter,
     initializeDocumentationComponents
-
 });
 
-
-// ============================================================
-// 8. AUTOMATIC INITIALIZATION
-// ============================================================
-
-initializeDocumentationComponents();
-
-
-// ============================================================
-// 9. MODULE EXPORTS
-// ============================================================
+initializeDocumentationComponents().catch(error => {
+    console.error("[JosJis Documentation] Component startup failed:", error);
+});
 
 export {
     initializeComponents,
