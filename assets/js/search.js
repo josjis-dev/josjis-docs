@@ -257,10 +257,13 @@ export function initializeSearch() {
         )
     );
 
+    if (!form && !input && cards.length === 0) {
+        return true;
+    }
+
     if (!form || !input || cards.length === 0) {
-
+        console.warn("[JosJis Documentation] Search markup is incomplete.");
         return false;
-
     }
 
     if (
@@ -272,6 +275,10 @@ export function initializeSearch() {
     }
 
     form.dataset.docsSearchInitialized = "true";
+
+    if (window.location.hash === "#docsSearchInput") {
+        requestAnimationFrame(() => input.focus());
+    }
 
     const resultElement = createResultElement();
 
