@@ -1,3 +1,5 @@
+@import url("https://code.josjis.dev/css/shared-layout.css");
+
 
 /* ============================================================
    JOSJIS DOCUMENTATION
@@ -1349,5 +1351,69 @@ input {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Shared documentation header */
+.jj-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: var(--docs-header-height);
+    padding: 0 max(24px, calc((100% - var(--docs-container)) / 2));
+    background: rgba(12, 9, 20, 0.94);
+    border-bottom: 1px solid var(--docs-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.jj-header-brand {
+    color: var(--docs-text);
+    font-weight: 800;
+}
+
+.jj-main-navigation {
+    gap: clamp(10px, 1.5vw, 22px);
+}
+
+.jj-navigation-link,
+.jj-dropdown-toggle {
+    color: var(--docs-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jj-navigation-link:hover,
+.jj-navigation-link.active,
+.jj-dropdown-toggle:hover,
+.jj-nav-dropdown.has-active > .jj-dropdown-toggle {
+    color: var(--docs-primary-light);
+}
+
+.jj-menu-toggle {
+    border-color: var(--docs-border);
+    background: var(--docs-surface);
+}
+
+.jj-menu-toggle span {
+    background: var(--docs-text);
+}
+
+@media (max-width: 700px) {
+    .jj-site-header {
+        padding: 12px 18px;
+        background: rgba(12, 9, 20, 0.98);
+    }
+
+    .jj-main-navigation {
+        padding-top: 8px;
+        border-top: 1px solid var(--docs-border);
+    }
+
+    .jj-main-navigation > .jj-navigation-link,
+    .jj-nav-dropdown {
+        border-color: var(--docs-border);
     }
 }
